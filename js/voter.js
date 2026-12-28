@@ -57,7 +57,7 @@ export async function welcomePage(_, alive) {
         <li>Satu NIK hanya satu voting. Setelah dikirim, pilihan tidak bisa diubah.</li><li>Anda tidak bisa memilih diri sendiri.</li><li>Tiga nama dalam satu kategori harus berbeda. Nama yang sama boleh dipilih di kategori lain.</li><li>Yang bisa dipilih adalah Operator level Non-Staff, tidak termasuk Control Room Operator.</li><li>Pilihan Anda dirahasiakan. Hanya panitia berwenang yang bisa mengakses rekap.</li></ul></section>
       <section><h2>Penghargaan</h2><ul>
         <li>${e.categoryCount} pemenang kategori: poin tertinggi di tiap kategori.</li><li>${e.grandWinnerCount} Grand Winner: total poin tertinggi dari seluruh kategori.</li><li>Nilai sama di posisi penentu diputuskan panitia melalui verifikasi yang didokumentasikan.</li>
-        <li>${e.doorprizeCount} doorprize diundi dari voucher Operator Non-Staff yang voting-nya sah dan belum menerima penghargaan lain. Control Room Operator, staf, dan atasan tetap menerima voucher sebagai bukti voting, tetapi tidak ikut diundi.</li></ul></section>
+        <li>Semua karyawan yang menyelesaikan voting menerima nomor voucher. ${e.doorprizeCount} doorprize diundi sesuai ketentuan dan kriteria kelayakan yang berlaku.</li></ul></section>
     </div>
     <p class="quote" id="q"></p>
     <footer class="foot">${esc(SITE.company)}, ${esc(SITE.department)}</footer>
