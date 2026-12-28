@@ -25,10 +25,10 @@ const loginForm = () => `<form id="login" autocomplete="off" novalidate>
   <p class="err" role="alert"></p><button class="btn wide">Masuk</button></form>`;
 
 function voterBox(v) {
-  const p = phaseNow(), l = state.event.timeline, head = `<p>Selamat datang,</p><h2>${esc(v.name)}</h2><p class="soft">${esc(v.position)}, ${esc(v.group)}</p>`, out = '<button class="btn ghost sm" id="out">Bukan saya, keluar</button>';
-  if (v.submitted) return `<div class="stack">${head}<p class="note good">Voting Anda sudah tercatat. Terima kasih.</p><button class="btn wide" id="rc">Lihat receipt dan voucher</button>${out}</div>`;
+  const p = phaseNow(), l = state.event.timeline, win = p === 'ANNOUNCEMENT' ? '<button class="btn wide" id="win">Lihat para juara</button>' : '', head = `<p>Selamat datang,</p><h2>${esc(v.name)}</h2><p class="soft">${esc(v.position)}, ${esc(v.group)}</p>`, out = '<button class="btn ghost sm" id="out">Bukan saya, keluar</button>';
+  if (v.submitted) return `<div class="stack">${head}<p class="note good">Voting Anda sudah tercatat. Terima kasih.</p>${win}<button class="btn ${win ? 'ghost ' : ''}wide" id="rc">Lihat receipt dan voucher</button>${out}</div>`;
   if (p === 'BEFORE') return `<div class="stack">${head}<p class="note">Voting dibuka ${day(l.votingStart, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} pukul ${bothZones(l.votingStart)}. PIN Anda sudah berfungsi.</p>${out}</div>`;
-  if (p !== 'VOTING') return `<div class="stack">${head}<p class="note warn">Voting sudah ditutup, dan kami tidak menerima suara dari NIK ini.</p>${out}</div>`;
+  if (p !== 'VOTING') return `<div class="stack">${head}<p class="note warn">Voting sudah ditutup, dan kami tidak menerima suara dari NIK ini.</p>${win}${out}</div>`;
   return `<div class="stack">${head}<label class="check"><input type="checkbox" id="agree"><span>Saya sudah membaca dan memahami cara memilih serta ketentuan di bawah.</span></label><button class="btn big wide" id="enter" disabled>Enter Voting Arena</button>${out}</div>`;
 }
 
@@ -74,7 +74,7 @@ export async function welcomePage(_, alive) {
     g.innerHTML = v ? voterBox(v) : loginForm();
     if (v) {
       const on = (id, f) => { const b = $(id, g); if (b) b.onclick = f; };
-      on('#out', voterLogout); on('#rc', () => go('/receipt')); on('#enter', () => go('/vote')); const a = $('#agree', g); if (a) a.onchange = () => { $('#enter', g).disabled = !a.checked; };
+      on('#out', voterLogout); on('#rc', () => go('/receipt')); on('#win', () => go('/winners')); on('#enter', () => go('/vote')); const a = $('#agree', g); if (a) a.onchange = () => { $('#enter', g).disabled = !a.checked; };
     } else {
       const f = $('form', g); f.pin.oninput = f.nik.oninput = ev => { ev.target.value = ev.target.value.replace(/\D/g, ''); };
       f.onsubmit = ev => {

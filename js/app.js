@@ -5,6 +5,7 @@ import { welcomePage, receiptPage } from './voter.js';
 import { votePage } from './voting.js';
 import { adminPage } from './admin.js';
 import { livePage } from './live.js';
+import { winnersPage } from './winners.js';
 
 export const state = { event: null };
 
@@ -28,7 +29,7 @@ async function boot() {
     return;
   }
   route('/welcome', welcomePage); route('/vote', votePage); route('/receipt', receiptPage);
-  route('/admin', adminPage); route('/admin/*', adminPage); route('/live', livePage);
+  route('/admin', adminPage); route('/admin/*', adminPage); route('/live', livePage); route('/winners', winnersPage);
   start();
 }
 export function voterLogout() { const s = voterSession.get(); voterSession.set(''); draftStore.set(''); if (s) call('auth.logout', {}, s).catch(() => {}); go('/welcome'); }
